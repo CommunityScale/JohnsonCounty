@@ -1,8 +1,12 @@
 <html lang="en">
     <head>
         <meta charset="utf-8" />
-        <title>Johnson County draft - tailwind, v2</title>
+        <title>Johnson County Non-metro Housing Study</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Favicons -->
+<link rel="icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/CommunityScale/media-kit/main/favicon/communityscale-favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/CommunityScale/media-kit/main/favicon/communityscale-favicon-512.png">
+<link rel="apple-touch-icon" sizes="192x192" href="https://raw.githubusercontent.com/CommunityScale/media-kit/main/favicon/communityscale-favicon-192.png">
 
 <!-- Tailwind CSS -->
 <script src="https://cdn.tailwindcss.com"></script>
@@ -81,17 +85,30 @@
     <!-- Layer toggle - add all layers that will be in the dropdown menu  -->
     <div class="mb-4">
       <select id="layer-select" class="w-full border border-gray-300 rounded px-2 py-1">
-        <option value="tracts-medIncome">Median Annual Household Income</option> 
-        <option value="tracts-pctCostBurdenedRenters">Percent of Renters, Cost Burdened</option> 
-        <option value="tracts-pctCostBurdenedOwners">Percent of Homeowners, Cost Burdened</option> 
-        <!--<option value="tracts-pctHH">Percent Change in Households (2013-2023)</option>-->
-        <!--<option value="tracts-conditions">Neighborhood Conditions</option>-->
-        <option value="parcels-landuse">Property Class</option> 
-        <option value="parcels-ownership">Property Tax Credits</option>
-        <option value="parcels-pctLV">Land Value as Percent of Assessed Value</option>
-        <option value="parcels-value">Parcel Value Per Acre</option>
-        <option value="admin-layer">Johnson County</option> <!--maybe just use outlines here?? add as toggle?? idk -->
-    </select>
+        <optgroup label="Housing and demographics">
+          <option value="tracts-medIncome">Median Annual Household Income</option> <!--break above with title-->
+          <option value="tracts-pctCostBurdenedRenters">Percent of Renters, Cost Burdened</option> 
+          <option value="tracts-pctCostBurdenedOwners">Percent of Homeowners, Cost Burdened</option> 
+        </optgroup>
+
+        <optgroup label="Property">
+          <!--<option value="tracts-pctHH">Percent Change in Households (2013-2023)</option>-->
+          <option value="parcels-landuse">Property Class</option> <!--break above with subtitle-->
+          <!--<option value="parcels-ownership">Property Tax Credits</option>
+          <option value="parcels-pctLV">Land Value as Percent of Assessed Value</option>-->
+          <option value="parcels-value">Parcel Value Per Acre</option>
+          <option value="parcels-revenue">Tax Revenue Per Acre</option>
+        </optgroup>
+        <optgroup label="Zoning audit">
+            <!--<option value="zoning-small-cities">Zoning</option>--> <!--break above with subtitle-->
+            <option value="future-land-use">Future Land Use</option>
+            <option value="zoning-allowable-density">Allowable density</option>
+            <option value="zoning-allowable-use">Allowable use</option>
+          </optgroup>
+          <optgroup label="Other"></optgroup>
+            <option value="admin-layer">Johnson County</option> <!--maybe just use outlines here?? add as toggle?? idk -->
+          </optgroup>
+      </select>
     <div class="mt-2 flex items-center justify-between">
         <label for="layer-select" class="font-medium">Select layer</label>
         <button id="clear-map" class="hover:text-red-600"><span class="material-icons align-text-bottom">refresh</span></button> <!--needs java!!-->
@@ -114,7 +131,7 @@
   <!-- Header -->
   <button
   id="overlay-toggle"
-  class="w-full px-2 py-2 flex items-center justify-between bg-gray-100 hover:bg-gray-200 font-medium"
+  class="w-full px-2 py-2 flex items-center justify-between hover:bg-gray-50 font-medium"
   >
 
   <span class="flex items-center gap-1">
@@ -205,37 +222,12 @@
   </div>
 </div>
  
-<!--Data!! currently commented out as there is no use for this rn!! -->
-<!--<div id="data-wrapper" class="border-t border-gray-300 w-full">--> <!--took out margin border here--> 
-  <!-- Header -->
-  <!--<button
-  id="data-toggle"
-  class="w-full px-2 py-2 flex items-center justify-between bg-gray-100 hover:bg-gray-200 font-medium"
-  >
-  <span class="flex items-center gap-1">
-      <span class="material-icons align-text-bottom">data_array</span>
-      Sources / something else here!!
-    </span>
-    <svg id="data-arrow" class="w-4 h-4 transition-transform transform" xmlns="http://www.w3.org/2000/svg" fill="none"
-      viewBox="0 0 24 24" stroke="currentColor">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-    </svg>
-  </button> -->
-
-  <!-- Hidden content -->
-  <!-- <div id="data-content" class="hidden px-2 py-2 space-y-2 bg-white">
-    <label class="flex items-center gap-2">
-      <input type="checkbox" class="overlay-toggle" value="town-layer" checked />
-      <span><p>Community boundaries</p></span> --> <!--blurb that changes dyamically!! based on data source --probably to include in layers//content for other dropdown should we want that!!-->
-    <!--</label>
-  </div>
-</div> -->
 </div>
 
 <!-- Basemap settings toggle - relocate this in the scrollable part (but still have the panel open towards the top)?? -->
 <div id="basemap-toggle" class="border-t border-gray-300 mt-4 pt-2">
   <button
-    class="w-full flex items-center justify-between px-2 py-2 hover:bg-gray-100 text-sm font-medium"
+    class="w-full flex items-center justify-between px-2 py-2 hover:bg-gray-50 text-sm font-medium"
     onclick="toggleBasemapSettings()"
   >
   <span class="flex items-center gap-1">
@@ -288,7 +280,7 @@
 
 </div>
 
-<footer class="border-t border-gray-300 bg-gray-50 px-4 py-3 text-sm text-gray-700 flex items-center gap-3">
+<footer class="border-t border-gray-300 px-4 py-3 text-sm text-gray-700 flex items-center gap-3">
   <a href="https://communityscale.io" target="_blank" rel="noopener noreferrer">
       <img
         src="https://communityscale.io/wp-content/uploads/2024/01/white-on-black-with-edges-150x150.png"
@@ -343,10 +335,13 @@
         'tracts-pctCostBurdenedOwners',
         'tracts-pctHH',
         'admin-layer',
-        'parcels-landuse',
-        'parcels-pctLV',
+        'parcels-landuse',,
         'parcels-value',
-        'parcels-ownership'
+        "parcels-revenue",
+        "future-land-use",
+        "zoning-allowable-use",
+        "zoning",
+        "zoning-allowable-density"
         ];
 
     const overlayLayers = [ // all overlay layers need to be listed here
@@ -357,7 +352,7 @@
         "parcels-newPermits2010",
         "parcels-newPermits2020",
         "manufacturedHomes",
-        "targetedGrowth-layer"
+        "targetedGrowth-layer" //needed??
         ];
 
     //all palettes here!!
@@ -417,6 +412,18 @@
                 { key: "HMST,AG,MI", color: '#8b63ba', label: "Homestead, Agriculture, Military" },
                 { key: "NONE", color: '#bdc9e1', label: "None"}
             ]
+
+    const futureLandUsePalette = [
+                { key: "Residential", color: "#ffff00", label: "Residential" },
+                { key: "Commercial", color: "#ff0000", label: "Commercial" },
+                { key: "Preservation", color: "#00cc00", label: "Preservation" },
+                { key: "Conservation Development", color: "#7fde00", label: "Conservation Development" },
+                { key: "Intense Commercial/Low Intensity Industrial", color: "#af01f9", label: "Intense Commercial/Low Intensity Industrial" },
+                { key: "Public", color: "#006600", label: "Public" },
+                { key: "Industrial", color: "#0072ff", label: "Industrial" },
+                { color: "#d9ead3", label: "Agriculture" },
+            ]
+
     const landUsePalette = [ //only set this up for custom legends unless there is a way to set inner html of breaks/stops dynamically??
                 { key: "A", color: "#24910a", label: "Agriculture" },
                 { key: "A,AD", color: "#d4f088", label: "Agricultural/residential" },
@@ -430,9 +437,31 @@
                 { color: "#bdc9e1", label: "Unknown" }
             ]
 
+    const allowedHousingPalette = [
+                { key: "1", color: "#eff3ff", label: "Single family (SF)" },
+                { key: "2", color: "#bdd7e7", label: "SF or two-family (2F)" },
+                { key: "3", color: "#6baed6", label: "SF, 2F, or multifamily"},
+                { key: "4", color: "#ff00ff", label: "Mixed use" },
+                { key: "5", color: "#9900ff", label: "Mobile home" },
+                { key: "0", color: "#d9ead3", label: "Agriculture or non-residential" }
+            ]
+
+    const allowedDensityPalette = [
+                { key: "0", label: "Less than 1", color: "#ffffd4" },
+                { key: "1", label: "1 unit/acre", color: "#fee391" },
+                { key: "2",	label: "2-4 units/acre", color:	"#fec44f" },
+                { key: "3", label: "5-9 units/acre", color: "#fe9929" },
+                { key: "4", label: "10-20 units/acre", color: "#d95f0e" },
+                { key: "5", label: "20+ units/acre", color: "#993404" },
+                { key: "6", label: "Non-residential", color: "#d9ead3" }
+            ]
+
     const palettesByLayer = {
             'parcels-landuse': landUsePalette,
-            'parcels-ownership': taxCreditPalette
+            'parcels-ownership': taxCreditPalette,
+            'zoning-allowable-use': allowedHousingPalette,
+            'zoning-allowable-density': allowedDensityPalette,
+            'future-land-use': futureLandUsePalette
   //best way to match palettes to their respective layers ?? particularly for categorical layers
 };
 
@@ -488,19 +517,19 @@
    
         map.addSource("cities", {    
             type: "geojson",
-            data: "https://raw.githubusercontent.com/CommunityScale/JohnsonCounty/main/jc_politicalBoundaries.geojson",
+            data: "jc_politicalBoundaries.geojson",
             promoteId: "OBJECTID"
         })
 
         map.addSource("admin", {
             type: "geojson",
-            data: "https://raw.githubusercontent.com/CommunityScale/JohnsonCounty/main/adminBoundaries_jcia.geojson",
+            data: "adminBoundaries_jcia.geojson",
             promoteId: "OBJECTID"
         })
 
         map.addSource("counties", {    
             type: "geojson",
-            data: "https://raw.githubusercontent.com/CommunityScale/JohnsonCounty/main/iaCounties.geojson",
+            data: "iaCounties.geojson",
             promoteId: "GEOID"
         })
 
@@ -512,14 +541,26 @@
 
         map.addSource("parcels", {
             type: "geojson",
-            data: 'https://raw.githubusercontent.com/CommunityScale/JohnsonCounty/main/uninc_parcels_jcia.geojson', //replace with a tileset if feeling nice 
+            data: 'jcia_uninc_parcels_251017.geojson', //replace with a tileset if feeling nice 
             promoteId: "PPN"
+        })
+
+        map.addSource("flu-2018", {
+            type: "geojson",
+            data: "future_land_use_2018.geojson",
+            promoteId: "OBJECTID"
         })
 
         map.addSource("growthAreas", {
             type: "geojson",
-            data: "https://raw.githubusercontent.com/CommunityScale/JohnsonCounty/main/targetedGrowthAreas_jcia.geojson",
+            data: "targetedGrowthAreas_jcia.geojson",
             promoteId: "OBJECTID"
+        })
+
+        map.addSource("zoning-non-metro", {
+            type: 'geojson',
+            data: 'JCIA_Merged_Zoning_File_251017.geojson',
+            promoteId: 'OBJECTID'
         })
 
         map.addSource("newPermits", {
@@ -612,20 +653,20 @@ const interpolateLayers = [
             colors: medIncomePalette, //replaced with medIncomePalette for color consistency 
             defaultViz: "none"
         },
-        // {
-        //     id: "parcels-pctLV",
-        //     property: "pctLandVal",
-        //     data_source: "parcels",
-        //     source_url: "https://raw.githubusercontent.com/CommunityScale/JohnsonCounty/main/uninc_parcels_jcia.geojson",
-        //     colors: landValuePalette,
-        //     defaultViz: "none"
-        // },
+        {
+            id: "parcels-revenue",
+            property: "revperacre",
+            data_source: "parcels",
+            source_url: "jcia_uninc_parcels_251017.geojson",
+            colors: medIncomePalette,
+            defaultViz: "none"
+        },
         {
             id: "parcels-value",
             property: "acreVal",
             data_source: "parcels",
-            source_url: "https://raw.githubusercontent.com/CommunityScale/JohnsonCounty/main/uninc_parcels_jcia.geojson",
-            colors: parcelValuePalette,
+            source_url: "jcia_uninc_parcels_251017.geojson",
+            colors: medIncomePalette,
             defaultViz: "none"
         }
     ]
@@ -683,23 +724,6 @@ const interpolateLayers = [
 
     function addAllOtherLayers() { //all categorical, overlay, base geo layers 
        
-        // map.addLayer({
-        //         id: "admin-layer",  
-        //         type: "fill",
-        //         source: "admin",
-        //         paint: {
-        //             'fill-color': communityScaleGray,
-        //             "fill-outline-color": "white",
-        //             "fill-opacity": [
-        //             "case", ["==", ["get", "OBJECTID"], null], 0.3,
-        //             0.66
-        //             ]},
-        //         layout: {
-        //             visibility: "none"
-        //         }
-        //     },
-        //     labelLayerId
-        // )
 
         map.addLayer({
             id: "admin-layer",
@@ -752,74 +776,166 @@ const interpolateLayers = [
             }, 
             labelLayerId)
 
-    map.addLayer({ 
-            id: "parcels-pctLV",  
-            type: "fill",
-            source: "parcels",
-            paint: {
-                "fill-color": [
-                    "case", ["==", ["get", "pctLandVal"], null], communityScaleGray,
-                    ["interpolate", 
-                    ["linear"],
-                    ["get", "pctLandVal"],
-                    0.03,
-                    landValuePalette[4], 
-                    0.15,
-                    landValuePalette[3],
-                    0.35,
-                    landValuePalette[2],
-                    0.65,
-                    landValuePalette[1],
-                    0.90,
-                    landValuePalette[0]]],
-                "fill-outline-color": "#545453",
-                "fill-opacity": [
-                    "case", ["==", ["get", "pctLandVal"], null], 0.3,
-                    ["case",
-                    ["boolean", ["feature-state", "hover"], false],
-                    0.95,
-                    0.66
-            ]]
-             },
-             layout: {
-                visibility: "none"
-             }
-        },
-        labelLayerId
-    )
-
-    map.addLayer({ 
-            id: "parcels-ownership",  
-            type: "fill",
-            source: "parcels",
-                //filter by residential??
-            paint: {
-                "fill-color": [
-                    "match",
-                    ["get", "credits"], //update palette
-                        "HMST", taxCreditPalette[0].color, 
-                        "AG", taxCreditPalette[2].color,
-                        "MIL", taxCreditPalette[1].color, 
-                        "S42", taxCreditPalette[3].color,
-                        "HMST,AG", taxCreditPalette[5].color,
-                        "HMST,MIL", taxCreditPalette[4].color,
-                        "HMST,AG,MI", taxCreditPalette[6].color,
-                        "NONE", taxCreditPalette[7].color,
-                        taxCreditPalette[7].color
-                        ],
-                "fill-outline-color": "#545453",
-                "fill-opacity": [
-                    "case", ["==", ["get", "credits"], null], 0.3,
+            map.addLayer({
+                id: "zoning-allowable-use", 
+                type: "fill",
+                source: "zoning-non-metro",
+                paint: {
+                    "fill-color": [
+                        "match",
+                        ["to-string", ["get", "HousingTyp"]],
+                        allowedHousingPalette[0].key, allowedHousingPalette[0].color, 
+                        allowedHousingPalette[1].key, allowedHousingPalette[1].color,
+                        allowedHousingPalette[2].key, allowedHousingPalette[2].color,
+                        allowedHousingPalette[3].key, allowedHousingPalette[3].color,
+                        allowedHousingPalette[4].key, allowedHousingPalette[4].color,
+                        allowedHousingPalette[5].key, allowedHousingPalette[5].color,
+                        "#fff"
+                    ],
+                    "fill-outline-color": "white",
+                    "fill-opacity": [
+                    "case", ["==", ["get", "HousingTyp"], null], 0.3,
                     ["case",
                     ["boolean", ["feature-state", "hover"], false],
                     0.95,
                     0.66
             ]]},
-             layout: {
-                visibility: "none"
-            }},
-            labelLayerId
-    ) 
+                layout: {
+                    visibility: "none"
+                }
+            }, 
+            labelLayerId)
+
+            map.addLayer({
+                id: "zoning-allowable-density", 
+                type: "fill",
+                source: "zoning-non-metro",
+                paint: {
+                    "fill-color": [
+                        "match",
+                        ["to-string", ["get", "Density"]],
+                        allowedDensityPalette[0].key, allowedDensityPalette[0].color, 
+                        allowedDensityPalette[1].key, allowedDensityPalette[1].color, 
+                        allowedDensityPalette[2].key, allowedDensityPalette[2].color, 
+                        allowedDensityPalette[3].key, allowedDensityPalette[3].color, 
+                        allowedDensityPalette[4].key, allowedDensityPalette[4].color, 
+                        allowedDensityPalette[5].key, allowedDensityPalette[5].color,
+                        allowedDensityPalette[6].key, allowedDensityPalette[6].color,
+                        "#fff"
+                    ],
+                    "fill-outline-color": "white",
+                    "fill-opacity": [
+                    "case", ["==", ["get", "Density"], null], 0.3,
+                    ["case",
+                    ["boolean", ["feature-state", "hover"], false],
+                    0.95,
+                    0.66
+            ]]},
+                layout: {
+                    visibility: "none"
+                }
+            }, 
+            labelLayerId)
+
+    map.addLayer({
+                id: "future-land-use", 
+                type: "fill",
+                source: "flu-2018",
+                paint: {
+                    "fill-color": [
+                        "match",
+                        ["get", "LAND_USE"],
+                        futureLandUsePalette[0].key, futureLandUsePalette[0].color,
+                        futureLandUsePalette[1].key, futureLandUsePalette[1].color,
+                        futureLandUsePalette[2].key, futureLandUsePalette[2].color,
+                        futureLandUsePalette[3].key, futureLandUsePalette[3].color,
+                        futureLandUsePalette[4].key, futureLandUsePalette[4].color,
+                        futureLandUsePalette[5].key, futureLandUsePalette[5].color,
+                        futureLandUsePalette[6].key, futureLandUsePalette[6].color,
+                        futureLandUsePalette[7].color
+                    ],
+                    "fill-outline-color": communityScaleGray,
+                    "fill-opacity": [
+                    "case", ["==", ["get", "LAND_USE"], null], 0.3,
+                    ["case",
+                    ["boolean", ["feature-state", "hover"], false],
+                    0.95,
+                    0.66
+            ]]},
+                layout: {
+                    visibility: "none"
+                }
+            }, 
+            labelLayerId)
+
+    // map.addLayer({ 
+    //         id: "parcels-pctLV",  
+    //         type: "fill",
+    //         source: "parcels",
+    //         paint: {
+    //             "fill-color": [
+    //                 "case", ["==", ["get", "pctLandVal"], null], communityScaleGray,
+    //                 ["interpolate", 
+    //                 ["linear"],
+    //                 ["get", "pctLandVal"],
+    //                 0.03,
+    //                 landValuePalette[4], 
+    //                 0.15,
+    //                 landValuePalette[3],
+    //                 0.35,
+    //                 landValuePalette[2],
+    //                 0.65,
+    //                 landValuePalette[1],
+    //                 0.90,
+    //                 landValuePalette[0]]],
+    //             "fill-outline-color": "#545453",
+    //             "fill-opacity": [
+    //                 "case", ["==", ["get", "pctLandVal"], null], 0.3,
+    //                 ["case",
+    //                 ["boolean", ["feature-state", "hover"], false],
+    //                 0.95,
+    //                 0.66
+    //         ]]
+    //          },
+    //          layout: {
+    //             visibility: "none"
+    //          }
+    //     },
+    //     labelLayerId
+    // )
+
+    // map.addLayer({ 
+    //         id: "parcels-ownership",  
+    //         type: "fill",
+    //         source: "parcels",
+    //             //filter by residential??
+    //         paint: {
+    //             "fill-color": [
+    //                 "match",
+    //                 ["get", "credits"], //update palette
+    //                     "HMST", taxCreditPalette[0].color, 
+    //                     "AG", taxCreditPalette[2].color,
+    //                     "MIL", taxCreditPalette[1].color, 
+    //                     "S42", taxCreditPalette[3].color,
+    //                     "HMST,AG", taxCreditPalette[5].color,
+    //                     "HMST,MIL", taxCreditPalette[4].color,
+    //                     "HMST,AG,MI", taxCreditPalette[6].color,
+    //                     "NONE", taxCreditPalette[7].color,
+    //                     taxCreditPalette[7].color
+    //                     ],
+    //             "fill-outline-color": "#545453",
+    //             "fill-opacity": [
+    //                 "case", ["==", ["get", "credits"], null], 0.3,
+    //                 ["case",
+    //                 ["boolean", ["feature-state", "hover"], false],
+    //                 0.95,
+    //                 0.66
+    //         ]]},
+    //          layout: {
+    //             visibility: "none"
+    //         }},
+    //         labelLayerId
+    // ) 
 
     map.addLayer({     
             id: "tracts-pctHH",  //replace with crosswalked ctysds 
@@ -860,43 +976,6 @@ const interpolateLayers = [
         }},
             labelLayerId
     )
-
-    // map.addLayer({ 
-    //         id: "parcels-value", 
-    //         type: "fill",
-    //         source: "parcels",
-    //         paint: {
-    //             "fill-color": [
-    //                 "case", ["==", ["get", "acreVal"], null], communityScaleGray,
-    //                 ["interpolate", 
-    //                 ["linear"],
-    //                 ["get", "acreVal"],
-    //                 24000,
-    //                 parcelValuePalette[0], 
-    //                 175000,
-    //                 parcelValuePalette[1],
-    //                 327000,
-    //                 parcelValuePalette[2],
-    //                 575000,
-    //                 parcelValuePalette[3],
-    //                 850000,
-    //                 parcelValuePalette[4]]],
-    //             "fill-outline-color": "#545453",
-    //             "fill-opacity": [
-    //                 "case", ["==", ["get", "acreVal"], null], 0.3,
-    //                 ["case",
-    //                 ["boolean", ["feature-state", "hover"], false],
-    //                 0.95,
-    //                 0.66
-    //         ]]
-    //          },
-    //          layout: {
-    //             visibility: "none"
-    //          }},
-    //         "settlement-major-label", 
-    //         "settlement-subdivision-label", 
-    //         "settlement-minor-label"
-    // ) 
 
     map.addLayer({
             id: "smallCities-layer",
@@ -954,7 +1033,7 @@ const interpolateLayers = [
                 map.addLayer({
                     id: "targetedGrowth-layer",
                     type: "fill",
-                    source: "growthAreas",
+                    source: "growthAreas", //filter!!
                     paint: {
                         "fill-pattern": "pattern"
                     },
@@ -1022,7 +1101,7 @@ const interpolateLayers = [
                       12, 3,
                       22, 20
                       ],
-                    'circle-color': "#cddea8",   
+                    'circle-color': "#c6dd0e", 
                 }, 
                 layout: {
                     visibility: "none"
@@ -1062,6 +1141,14 @@ map.on('style.load', () => {
 
 
 map.on('load', () => {
+
+    Object.keys(palettesByLayer).forEach(layerId => {
+      palettesByLayer[layerId] = palettesByLayer[layerId].map(entry => ({
+        ...entry,
+        key: String(entry.key)
+      }));
+    });
+
     addSources();
 
     map.once('idle', async () => {
@@ -1095,10 +1182,14 @@ const allFillLayers = [
     'tracts-pctCostBurdenedRenters', 
     'tracts-pctCostBurdenedOwners',
     'parcels-landuse',
-    'parcels-pctLV',
+    'parcels-revenue',
+    //'parcels-pctLV',
     'parcels-value',
-    'parcels-ownership',
-    'admin-layer'
+    //'parcels-ownership',
+    'admin-layer',
+    "future-land-use",
+    'zoning-allowable-density',
+    'zoning-allowable-use'
 
 ];
 
@@ -1452,13 +1543,15 @@ layerSelect.addEventListener('change', (e) => {
         const newOpacity = parseFloat(e.target.value);
 
         const props = { //opacity properties/data fill properties 
-            //"tracts-class-layer": "class",
-            "parcels-landuse": "PropClass", //ParcelType??
-            "parcels-pctLV": "pctLandVal",
+            "parcels-landuse": "PropClass", 
             "parcels-value": "acreVal",
+            "parcels": "revperacre",
             'tracts-medIncome': "medIncome",
             'tracts-pctCostBurdenedRenters': 'pctRent30',
-            'tracts-pctCostBurdenedOwners': 'pctOwned30'
+            'tracts-pctCostBurdenedOwners': 'pctOwned30',
+            'zoning-allowable-density': 'Density',
+            'zoning-allowable-housing': 'HousingTyp',
+            'future-land-use': "LAND_USE"
         };
 
         dataLayers.forEach(layerId => {
@@ -1476,12 +1569,15 @@ layerSelect.addEventListener('change', (e) => {
     function updateLayerOpacity() {
         const currentOpacity = parseFloat(document.getElementById("opacity").value);
         const props = {
-            "parcels-landuse": "PropClass", //make sure property names exist...
-            "parcels-pctLV": "pctLandVal",
+          "parcels-landuse": "PropClass", 
             "parcels-value": "acreVal",
+            "parcels": "revperacre",
             'tracts-medIncome': "medIncome",
             'tracts-pctCostBurdenedRenters': 'pctRent30',
-            'tracts-pctCostBurdenedOwners': 'pctOwned30'
+            'tracts-pctCostBurdenedOwners': 'pctOwned30',
+            'zoning-allowable-density': 'Density',
+            'zoning-allowable-housing': 'HousingTyp',
+            'future-land-use': "LAND_USE"
         };
 
         dataLayers.forEach(layerId => {
@@ -1535,22 +1631,33 @@ layerSelect.addEventListener('change', (e) => {
         });
     });
 
+    function getLabelFromPalette(layerId, rawValue) {
+        const palette = palettesByLayer?.[layerId];
+        if (!palette) return rawValue; // no palette for this layer
+
+        const match = palette.find(p => String(p.key) === String(rawValue));
+        return match ? match.label : rawValue;
+      }
+
+
     map.on('click', (e) => { //pop-up logic!! just add additional layers to the array and case logic below to create new pop-up!!
         const popUpLayers = [
             "parcels-pctLV", 
             "parcels-value",
             "parcels-landuse",
-            "parcels-ownership",
+            "parcels-revenue",
             "tracts-medIncome",
             "tracts-pctCostBurdenedRenters",
             "tracts-pctCostBurdenedOwners",
-            //"tracts-pctHH", //not yet available
             "admin-layer", 
             "excludedCities-layer",
             "smallCities-layer",
             "villages-layer",
             "manufacturedHomes",
-            "targetedGrowth-layer"
+            "targetedGrowth-layer",
+            "future-land-use",
+            "zoning-allowable-use",
+            "zoning-allowable-density"
         ]
 
         const visiblePopupLayers = popUpLayers.filter(id => {
@@ -1618,25 +1725,57 @@ layerSelect.addEventListener('change', (e) => {
             break;
             }
 
-            case "tracts-pctHH": { //will need to be updated!! with ctysds if available (not often used in Midwest??)
-                const pctChangeHH = attributes.pctChangeHH;
-                const roundedPctChangeHH = Math.round(pctChangeHH * 1000) / 10
-                const displayPctChangeHH = pctChangeHH === null || pctChangeHH === undefined ? 'No available data' : `${attributes.NAME} saw a ${roundedPctChangeHH}% change in the number of households (2015-2023).`;
+            // case "tracts-pctHH": { //will need to be updated!! with ctysds if available (not often used in Midwest??)
+            //     const pctChangeHH = attributes.pctChangeHH;
+            //     const roundedPctChangeHH = Math.round(pctChangeHH * 1000) / 10
+            //     const displayPctChangeHH = pctChangeHH === null || pctChangeHH === undefined ? 'No available data' : `${attributes.NAME} saw a ${roundedPctChangeHH}% change in the number of households (2015-2023).`;
+            //     html = `
+            //     <div class="popup-header">${attributes.NAME}</div>
+            //     <div class="popup-content">${displayPctChangeHH}
+            //     </div>`;
+            // break;
+            // }
+
+            // case "parcels-pctLV": {
+            //     const pctLandValue = attributes.pctLandVal;
+            //     html = `
+            //     <div class="popup-header">${parcelDisplayName}</div>
+            //     <div class="popup-content">${pctLandValue != null ? `Land value accounts for ${Math.round(pctLandValue * 1000) / 10}% of Parcel #${selectedGeo.properties.PPN}'s total assessed value.` : 'No available data.'}
+            //     </div>`;
+            // break;
+            // }
+
+            case "future-land-use": {
+                const futureUse = attributes.LAND_USE;
                 html = `
-                <div class="popup-header">${attributes.NAME}</div>
-                <div class="popup-content">${displayPctChangeHH}
-                </div>`;
+                <div class="popup-header">${futureUse}</div>`;
             break;
             }
 
-            case "parcels-pctLV": {
-                const pctLandValue = attributes.pctLandVal;
-                html = `
-                <div class="popup-header">${parcelDisplayName}</div>
-                <div class="popup-content">${pctLandValue != null ? `Land value accounts for ${Math.round(pctLandValue * 1000) / 10}% of Parcel #${selectedGeo.properties.PPN}'s total assessed value.` : 'No available data.'}
+            case "zoning-allowable-density": {
+              const zone = attributes.ZONE_D;
+              const city = attributes.layer;
+              const zoneLabel = getLabelFromPalette(geoId, attributes.Density);
+              html = `
+                <div class="popup-header">Zone: ${zone}</div>
+                <div class="popup-content">
+                  ${zoneLabel != null ? `Allowed density: ${zoneLabel}.<br> This area is under ${city} zoning jurisdiction.` : 'No available data.'}
                 </div>`;
-            break;
+              break;
             }
+
+            case "zoning-allowable-use": {
+              const zone = attributes.ZONE_D;
+              const city = attributes.layer;
+              const zoneLabel = getLabelFromPalette(geoId, attributes.HousingTyp);
+              html = `
+                <div class="popup-header">Zone: ${zone}</div>
+                <div class="popup-content">
+                  ${zoneLabel != null ? `Allowed housing type(s): ${zoneLabel}.<br> This area is under ${city} zoning jurisdiction.` : 'No available data.'}
+                </div>`;
+              break;
+            }
+
 
             case "parcels-value": {
                 const normVal = attributes.acreVal != null ? Math.round(attributes.acreVal) : null;
@@ -1668,6 +1807,15 @@ layerSelect.addEventListener('change', (e) => {
                 html = `
                 <div class="popup-header">${parcelDisplayName}</div>
                 <div class="popup-content">Tax credits received applied to this parcel: ${displayCredits}.
+                </div>`;
+            break;
+            }
+
+            case "parcels-revenue": {
+                const revenue = (Math.round((attributes.revperacre * 1000)/ 1000));
+                html = `
+                <div class="popup-header">${parcelDisplayName}</div>
+                <div class="popup-content">${revenue != null ? `This parcel yields an estimated $${revenue.toLocaleString()} per acre in tax revenue.` : 'No available data.'}
                 </div>`;
             break;
             }
@@ -1969,33 +2117,52 @@ const descriptionEl = document.getElementById('layer-description');
 const layerDescriptions = { //edit as needed; some base text should be re-useable!!
   'tracts-medIncome': `
     <p><strong>Median household income</strong> (2023 USD) by Census block group.
-    Area median income, as defined by HUD, is <strong>$118,200</strong>.</p><br>
-    <p><em>Source(s):</em> Table B19013, 2023 ACS 5-year estimates; HUD; CommunityScale.</p>
+    Area median income, as defined by HUD, is <strong>$114,600</strong>.</p><br>
+    <p><em>Source(s):</em> Table B19013, 2023 ACS 5-year estimates; 2024 HUD FMR; CommunityScale</p>
   `,
   'tracts-pctCostBurdenedRenters': `
     <p><strong>Cost-burdened renters</strong>: Percent of renters spending more than 30% of income on housing costs.</p><br>
-    <p><em>Source(s):</em> Table B25140, 2023 ACS 5-year estimates; CommunityScale.</p>
+    <p><em>Source(s):</em> Table B25140, 2023 ACS 5-year estimates; CommunityScale</p>
   `,
   'tracts-pctCostBurdenedOwners': `
     <p><strong>Cost-burdened owners</strong>: Percent of homeowners, with and without mortgages, spending more than 30% of income on housing.</p><br>
-    <p><em>Source(s):</em> Table B25140, 2023 ACS 5-year estimates; CommunityScale.</p>
+    <p><em>Source(s):</em> Table B25140, 2023 ACS 5-year estimates; CommunityScale</p>
   `,
-  'parcels-pctLV': `
-    <p><strong>Land value as a percent of total parcel value</strong>. Higher percentages may indicate urban blight, vacant land, or aging housing stock in urban areas. In rural contexts, higher values may simply indicate agricultural land use.</p><br>
-    <p><em>Source:</em> 2024 Johnson County, IA Assessor's Office parcel database; CommunityScale.</p>
+  'parcels-revenue': `
+    <p><strong>Tax revenue per acre</strong> visualizes estimates, by parcel, of tax revenue. Higher density areas, as well as mixed use and multi-family development, will yield more revenue per acre than lower density residential development.</p><br>
+    <p><em>Source:</em> 2024 Johnson County, IA Assessor's Office parcel database; CommunityScale</p>
   `,
   'parcels-landuse': `
     <p><strong>Land use classifications</strong> from local parcel data.</p><br>
-    <p><em>Source:</em> 2024 Johnson County, IA Assessor's Office parcel database; CommunityScale.</p>
+    <p><em>Source:</em> 2024 Johnson County, IA Assessor's Office parcel database; CommunityScale</p>
   `,
   'parcels-ownership': `
     <p><strong>Property tax credit</strong> data reveals which parcels are owner-occupied and/or certain types of development of incentivized.</p><br>
-    <p><em>Source:</em> 2024 Johnson County, IA Assessor's Office parcel database; CommunityScale.</p>
+    <p><em>Source:</em> 2024 Johnson County, IA Assessor's Office parcel database; CommunityScale</p>
   `,
   'parcels-value': `
     <p><strong>Parcel value per acre</strong> normalizes parcel value over the acre and may provide insight into development value, potential tax revenue, and land prices.</p><br>
+    <p><em>Source:</em> 2024 Johnson County, IA Assessor's Office parcel database; CommunityScale</p>
+  `,
+  'future-land-use': `
+    <p>Johnson County designates certain areas of the county for particular future uses. This layer shows the most recent <strong>Future Land Use</strong> map, developed in 2018.</p><br>
+    <p><em>Source:</em> Johnson County Department of Planning, Development, and Sustainability</p>
+  `,
+  'zoning-allowable-density': `
+    <p>This layer interprets <strong>zoning as allowable housing density</strong> across the non-metro area.</p><br>
+    <p><em>Source:</em> Johnson County Department of Planning, Development, and Sustainability; Hills; Lone Tree; Oxford; Shueyville; Solon; Swisher; CommunityScale</p>
+  `,
+  'zoning-allowable-use': `
+    <p>This allowable use layer interprets <strong>non-metro zoning by allowable residential uses</strong>.</p><br>
+    <p><em>Source:</em> Johnson County Department of Planning, Development, and Sustainability; Hills; Lone Tree; Oxford; Shueyville; Solon; Swisher; CommunityScale</p>
+  `,
+  'zoning': `
+    <p><strong>Property tax credit</strong> data reveals which parcels are owner-occupied and/or certain types of development of incentivized.</p><br>
     <p><em>Source:</em> 2024 Johnson County, IA Assessor's Office parcel database; CommunityScale.</p>
-  `
+  `,
+  'admin-layer': `
+    <p>Johnson County, IA</p><br>
+  `,
 };
 
 let descriptionVisible = false;
